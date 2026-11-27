@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida Boutique — protótipo ilustrativo</title>
+<meta name="description" content="Esboço de site para a Guida Boutique, Brasília-DF. Protótipo ilustrativo de apresentação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --ink:#2B2320;
+    --muted:#766860;
+    --gold:#C9A227;
+    --rose:#E8D8D0;
+    --line:rgba(43,35,32,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#EDE6DE;color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 50px rgba(43,35,32,.10);overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  .notice{background:var(--ink);color:#F3E9D8;text-align:center;font-size:11px;letter-spacing:.04em;padding:7px 12px}
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:700;letter-spacing:.06em;line-height:1.1}
+  .brand small{display:block;font-family:Inter,sans-serif;font-size:8px;letter-spacing:.14em;font-weight:500;color:var(--muted);margin-top:3px}
+  .nav{display:flex;gap:12px;font-size:11px;color:var(--muted)}
+  .nav a:hover{color:var(--gold)}
+
+  .hero{position:relative;min-height:620px;display:flex;align-items:flex-end;color:#fff;background:#6b5b50}
+  .hero img{position:absolute;inset:0;opacity:.95}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.18) 0%,rgba(20,15,12,.18) 38%,rgba(20,15,12,.82) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:40px 22px 34px;width:100%}
+  .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#E8C96A;font-weight:600}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:40px;line-height:1.06;margin:12px 0 14px;font-weight:600}
+  .hero p.sub{font-size:14px;line-height:1.6;max-width:36ch;color:rgba(255,255,255,.9);margin:0 0 22px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:2px;font-size:12px;font-weight:600;letter-spacing:.02em;transition:transform .15s ease,opacity .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:var(--gold);color:#241C17}
+  .btn-ghost{border:1px solid rgba(255,255,255,.65);color:#fff;background:rgba(255,255,255,.06)}
+  .proof{margin-top:22px;font-size:10px;letter-spacing:.03em;color:rgba(255,255,255,.72)}
+  .proof span{padding:0 7px;color:var(--gold)}
+
+  section{padding:46px 20px}
+  .sec-head{margin-bottom:22px}
+  .sec-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h2{font-family:"Playfair Display",Georgia,serif;font-size:29px;line-height:1.15;margin:8px 0 6px;font-weight:600}
+  .sec-sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .look{position:relative;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,var(--rose),#cfbdae);border-radius:2px;color:#fff}
+  .look img{position:absolute;inset:0;transition:transform .5s ease}
+  .look:hover img{transform:scale(1.05)}
+  .look:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,0) 45%,rgba(20,15,12,.78) 100%)}
+  .look-body{position:absolute;z-index:2;left:14px;right:14px;bottom:14px}
+  .look-body strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:600;margin-bottom:4px}
+  .look-body span{display:block;font-size:10px;line-height:1.4;color:rgba(255,255,255,.85);min-height:28px}
+  .look-body em{display:block;font-style:normal;font-size:10px;font-weight:600;color:#F0D383;margin-top:8px;letter-spacing:.03em}
+
+  .marcas{background:#F4EBE2}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid rgba(43,35,32,.18);background:rgba(255,255,255,.45);padding:9px 13px;border-radius:999px;font-size:11px;letter-spacing:.02em}
+  .marcas .btn{margin-top:20px;background:var(--ink);color:#F6EEDF}
+
+  .unit{border-top:1px solid var(--gold);padding:18px 0 20px}
+  .unit + .unit{margin-top:10px}
+  .unit h3{font-family:"Playfair Display",Georgia,serif;font-size:21px;margin:0 0 8px;font-weight:600}
+  .unit address{font-style:normal;font-size:12px;line-height:1.65;color:var(--muted);margin-bottom:10px}
+  .unit .links{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;font-weight:600;color:var(--ink)}
+  .unit .links a{border-bottom:1px solid var(--gold);padding-bottom:2px}
+  .tag{display:inline-block;background:var(--rose);color:#5B4436;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;margin-bottom:10px}
+
+  .faq details{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq summary{list-style:none;cursor:pointer;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";color:var(--gold);font-size:18px;font-weight:400;line-height:1}
+  .faq details[open] summary:after{content:"−"}
+  .faq p{font-size:12px;line-height:1.65;color:var(--muted);margin:10px 0 0}
+  .pendente{background:#FBF0D8;color:#7A5B14;padding:1px 5px;border-radius:2px;font-size:10px}
+
+  .cta-final{background:var(--rose);text-align:center;padding:40px 20px}
+  .cta-final h2{font-size:26px;margin-bottom:10px}
+  .cta-final p{font-size:12px;color:#6C5546;line-height:1.6;margin:0 auto 20px;max-width:34ch}
+  .cta-final .btn{background:var(--ink);color:#F6EEDF}
+
+  footer{padding:28px 20px 110px;text-align:center;font-size:10px;line-height:1.9;color:var(--muted)}
+  footer .flinks{display:flex;justify-content:center;gap:14px;margin:10px 0 14px;font-size:10px;color:var(--ink)}
+
+  .wa-float{position:fixed;z-index:30;bottom:18px;right:18px;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .wa-float svg{width:27px;height:27px;fill:#fff}
+  @media(min-width:520px){.wa-float{right:calc(50% - 240px + 18px)}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="notice">PROTÓTIPO ILUSTRATIVO — VERSÃO DE APRESENTAÇÃO</div>
+
+  <header class="topbar">
+    <div class="brand">GUIDA BOUTIQUE<small>HÁ 26 ANOS · BRASÍLIA-DF</small></div>
+    <nav class="nav">
+      <a href="#colecoes">Coleções</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1000&q=80" alt="Imagem ilustrativa de vestido de festa">
+      <div class="hero-inner">
+        <div class="eyebrow">Desde 2000 · Brasília-DF</div>
+        <h1>O vestido dos seus sonhos existe aqui.</h1>
+        <p class="sub">Moda festa de alto luxo, nacional e importada. Madrinhas, convidadas, noivas e moda casual — com atendimento pessoal e ajuste como cortesia.</p>
+        <div class="btns">
+          <a class="btn btn-gold" data-wa="Olá! Gostaria de informações sobre vestidos de festa.">Falar no WhatsApp →</a>
+          <a class="btn btn-ghost" href="#colecoes">Ver coleções</a>
+        </div>
+        <div class="proof">+352 mil seguidores <span>·</span> 26 anos de história <span>·</span> 2 unidades</div>
+      </div>
+    </section>
+
+    <section id="colecoes">
+      <div class="sec-head">
+        <div class="sec-kicker">Curadoria</div>
+        <h2>Escolha a sua ocasião</h2>
+        <p class="sec-sub">Uma seleção especial para cada momento.</p>
+      </div>
+      <div class="grid">
+        <a class="look" data-wa="Olá! Quero ver opções de vestidos para madrinha.">
+          <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=75" alt="Imagem ilustrativa — madrinha" loading="lazy">
+          <div class="look-body"><strong>Madrinhas</strong><span>Elegância e sofisticação para o grande dia.</span><em>Ver opções →</em></div>
+        </a>
+        <a class="look" data-wa="Olá! Quero ver opções de vestidos para convidada.">
+          <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=75" alt="Imagem ilustrativa — convidada" loading="lazy">
+          <div class="look-body"><strong>Convidadas</strong><span>Looks que encantam sem ofuscar.</span><em>Ver opções →</em></div>
+        </a>
+        <a class="look" data-wa="Olá! Quero ver opções de vestidos de noiva.">
+          <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=75" alt="Imagem ilustrativa — noiva" loading="lazy">
+          <div class="look-body"><strong>Noivas</strong><span>O branco perfeito para o seu "sim".</span><em>Ver opções →</em></div>
+        </a>
+        <a class="look" data-wa="Olá! Quero ver opções de moda casual.">
+          <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=75" alt="Imagem ilustrativa — moda casual" loading="lazy">
+          <div class="look-body"><strong>Moda Casual</strong><span>Beleza e conforto para todos os dias.</span><em>Ver opções →</em></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="marcas" id="marcas">
+      <div class="sec-head">
+        <div class="sec-kicker">Multimarcas</div>
+        <h2>Onde o luxo encontra a raridade</h2>
+        <p class="sec-sub">Marcas que a gente representa.</p>
+      </div>
+      <div class="chips">
+        <span class="chip">Arte Sacra</span>
+        <span class="chip">M.Rodarte</span>
+        <span class="chip">Thamara Capelão</span>
+        <span class="chip">CHEROY</span>
+        <span class="chip">Closet Deluxe</span>
+        <span class="chip">Strass</span>
+        <span class="chip">e outras</span>
+      </div>
+      <a class="btn" data-wa="Olá! Gostaria de saber quais marcas e peças estão disponíveis.">Perguntar disponibilidade →</a>
+    </section>
+
+    <section id="unidades">
+      <div class="sec-head">
+        <div class="sec-kicker">Onde encontrar</div>
+        <h2>Duas unidades para te atender</h2>
+        <p class="sec-sub">Escolha a mais perto de você.</p>
+      </div>
+
+      <div class="unit">
+        <span class="tag">Asa Norte</span>
+        <h3>CLN 303, Bloco C</h3>
+        <address>Lojas 4-20 · Asa Norte / Brasília-DF<br>Seg a Sex, 09h às 19h <span class="pendente">confirmar</span> · Domingo fechado</address>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=CLN%20303%20Bloco%20C%20Lojas%204-20%20Asa%20Norte%20Brasília" target="_blank" rel="noopener">Como chegar ↗</a>
+          <a data-wa="Olá! Gostaria de agendar uma prova na unidade da Asa Norte.">Agendar prova →</a>
+        </div>
+      </div>
+
+      <div class="unit">
+        <span class="tag">Lago Sul</span>
+        <h3>SHIS QI 11, Bloco S</h3>
+        <address>Loja 3 · Lago Sul / Brasília-DF<br>Ao lado do Banco do Brasil · Horário <span class="pendente">confirmar</span></address>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=SHIS%20QI%2011%20Bloco%20S%20Loja%203%20Lago%20Sul%20Brasília" target="_blank" rel="noopener">Como chegar ↗</a>
+          <a data-wa="Olá! Gostaria de agendar uma prova na unidade do Lago Sul.">Agendar prova →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <div class="sec-head">
+        <div class="sec-kicker">Antes de vir</div>
+        <h2>Perguntas frequentes</h2>
+        <p class="sec-sub">As dúvidas mais comuns, respondidas.</p>
+      </div>
+      <details open>
+        <summary>Vocês fazem ajustes?</summary>
+        <p>Sim. O ajuste é uma cortesia nos vestidos de festa. <span class="pendente">confirmar</span></p>
+      </details>
+      <details>
+        <summary>Posso trocar uma peça?</summary>
+        <p>Trabalhamos com troca dentro do prazo informado na loja, com a peça sem uso e com etiqueta. Fale com a gente para saber o prazo vigente. <span class="pendente">confirmar política</span></p>
+      </details>
+      <details>
+        <summary>Quais as formas de pagamento?</summary>
+        <p>Dinheiro, Pix ou cartão. <span class="pendente">confirmar parcelas</span></p>
+      </details>
+      <details>
+        <summary>Vocês entregam?</summary>
+        <p>A retirada é na loja e a entrega pode ser combinada direto no WhatsApp.</p>
+      </details>
+      <details>
+        <summary>Como escolho meu tamanho?</summary>
+        <p>Nossa equipe te ajuda na prova e na escolha do melhor caimento.</p>
+      </details>
+    </section>
+
+    <section class="cta-final">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=75" alt="Imagem ilustrativa de moda" style="position:absolute;width:1px;height:1px;opacity:0" aria-hidden="true">
+      <h2>Ainda com dúvida?</h2>
+      <p>A gente te ajuda a encontrar o look perfeito para o seu momento.</p>
+      <a class="btn" data-wa="Olá! Gostaria de conversar com a Bia sobre um vestido.">Fale com a Bia →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand" style="font-size:15px">GUIDA BOUTIQUE</div>
+    Há 26 anos referência em Moda Festa · Brasília-DF<br>
+    <div class="flinks">
+      <a href="https://www.instagram.com/guidaboutique/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/guidaboutique/" target="_blank" rel="noopener">Facebook</a>
+      <a data-wa="Olá!">WhatsApp</a>
+    </div>
+    Imagens ilustrativas — protótipo de apresentação
+  </footer>
+
+</div>
+
+<a class="wa-float" data-wa="Olá! Vim pelo site e gostaria de informações." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.5 2 2.04 6.46 2.04 12c0 1.76.46 3.48 1.34 4.99L2 22l5.15-1.35A9.94 9.94 0 0 0 12.04 22c5.54 0 10-4.46 10-10s-4.46-10-10-10zm0 18.17a8.13 8.13 0 0 1-4.14-1.13l-.3-.18-3.05.8.82-2.97-.2-.31a8.1 8.1 0 0 1-1.25-4.38c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.66 8.17-8.16 8.17zm4.48-6.12c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.57.18 1.09.16 1.5.1.46-.07 1.44-.59 1.64-1.15.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<script>
+  // Protótipo: links de WhatsApp montados no cliente para evitar erro de encoding.
+  var numero = '5561981635555';
+  document.querySelectorAll('[data-wa]').forEach(function(el){
+    el.setAttribute('href', 'https://wa.me/' + numero + '?text=' + encodeURIComponent(el.dataset.wa));
+  });
+</script>
+</body>
+</html>
